@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>AnalaizerClassLibrary.Tests</RootNamespace>
+    <AssemblyName>AnalizerClassLibrary.Tests</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AnalizerClassLibrary\AnalizerClassLibrary.csproj" />
+    <ProjectReference Include="..\CalcClassBr\CalcClassBr.csproj" />
+    <ProjectReference Include="..\ErrorLibrary\ErrorLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SQL-скрипт із тестовими даними копіюється поруч зі збіркою тестів -->
+    <None Update="Database\CreateTestDb.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
